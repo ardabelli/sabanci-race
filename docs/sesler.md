@@ -1,0 +1,89 @@
+# Sesler
+
+Oyundaki kısa seslerin tek listesi. Kod sesi adıyla ister: `snd.cal('para')`. Notaları `src/sesler.js` içindedir, hiçbir dosya frekansla ses çalmaz.
+
+**Yeni ses:** `LISTE`'ye bir satır, buraya bir satır ekle. `npm test` kodda geçen her adın listede ve bu belgede olduğuna bakar. Seçenekler: `perde` (frekans katı), `siddet` (düzey katı).
+
+Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, haber zil, olumsuzluk kapalı ve pes, kutlama üflemeli.
+
+**Arayüz**
+
+| Ses | Ne zaman |
+|---|---|
+| `tik` | seçim değişti |
+| `sec` | seçildi, uygulandı |
+| `onay` | iş tamam |
+| `hata` | olmadı, yanlış |
+| `acil` | telefon ya da pano açıldı |
+| `kart` | kart okundu |
+
+**Haber**
+
+| Ses | Ne zaman |
+|---|---|
+| `mesaj` | telefona mesaj |
+| `sohbet` | odada yazı |
+| `davet` | arkadaş oyuna çağırıyor |
+| `cagri` | araban geldi |
+
+**Para ve ödül**
+
+| Ses | Ne zaman |
+|---|---|
+| `para` | para harcandı ya da kazanıldı |
+| `odul` | ödül, yakalanan balık |
+
+**Dünya**
+
+| Ses | Ne zaman |
+|---|---|
+| `kesif` | yeni yer bulundu |
+| `gizli` | gizli yer bulundu |
+| `vardin` | hedefe varıldı |
+| `gecis` | yarışın yarısı, bölüm geçildi |
+| `uyari` | dur, yakalandın, kapı kapalı |
+| `duduk` | sus, hakem |
+| `deklansor` | fotoğraf çekildi |
+
+**Yarış**
+
+| Ses | Ne zaman |
+|---|---|
+| `sayim` | geri sayım 3-2-1 |
+| `basla` | yarış başladı |
+
+**Oyun sonucu**
+
+| Ses | Ne zaman |
+|---|---|
+| `dogru` | doğru yanıt, tam isabet |
+| `olur` | fena değil |
+| `adim` | oyunda bir adım; perdesi adımla yükselir |
+| `dikkat` | şimdi bas |
+| `gol` | gol |
+| `yedik` | gol yedik |
+| `kazan` | oyun iyi bitti |
+| `kaybet` | oyun kötü bitti |
+| `mezun` | mezuniyet |
+
+**Stil puanı**
+
+| Ses | Ne zaman |
+|---|---|
+| `stilTemas` | zincire hamle eklendi; perdesi çarpanla yükselir |
+| `stilKil` | kıl payı geçiş: yanından esen hava |
+| `stilBanka` | zincir hesaba geçti |
+| `stilKoptu` | zincir kırıldı |
+| `flas` | hız kamerası |
+
+## Sürekli sesler
+
+| Ses | Yer | Neye bağlı |
+|---|---|---|
+| Motor | `src/motor-ses.js`, işlemci `eng` | Devir, gaz, silindir sayısı ve aracın karakteri (`SES`) |
+| Lastik | `src/motor-ses.js`, işlemci `las` | Kayma, hız, yolun ıslaklığı |
+| Vites, çarpma, ağaç, korna, rüzgâr | `src/audio.js` | Olayın şiddeti |
+
+Motor ve lastik AudioWorklet ile çalışır. Şifresiz adreste (Wi‑Fi odası, `http://192.168...`) tarayıcı buna izin vermez; orada eski, daha sade motor sesi çalar.
+
+Kaydedilmiş ses kullanılmaz, hepsi oyunda üretilir. Kayıt kullanılıp kullanılmayacağı #67'de Batu'ya açık soru.

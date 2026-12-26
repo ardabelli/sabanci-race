@@ -54,12 +54,17 @@ Sıradaki işler: [roadmap.md](roadmap.md).
 | `src/game/sohbet.js` | Birlikte oynayanların sohbeti: Enter ile yazma, Sohbet uygulamasının listesi |
 | `public/hata.js` | Hata ekranı (derlenmez, import etmez) |
 | `src/hafta.js`, `src/game/hafta.js` | Haftanın yarışı: tarihten seçim ve ödül hesabı; menü kartı ve sonuç |
+| `src/stil.js`, `src/stil-yer.js`, `src/stil-efekt.js`, `src/game/stil.js` | Stil puanı: kurallar ve zincir; drift bölgeleri ile hız kameralarının yerleri; halka, taneler, yazı ve yol işaretleri; oyuna bağlantısı ve kaydı |
+| `src/kayma.js` | Drift ölçüsü: süreli drift görevi ve stil puanı aynı hesabı kullanır |
+| `src/sesler.js`, `src/motor-ses.js` | Kısa seslerin tek listesi ([sesler.md](sesler.md)); motor ve lastik sesinin üretimi |
+| `src/rehber.js`, `src/game/rehber.js` | İlk iki dakikanın adımları ve bir kez çıkan ipuçları; ekranı ve ölçümü |
 | `src/game/korna.js` | Korna: kim çalıyor, trafiğin karşılığı (sesi `src/audio.js` içinde) |
 | `public/radyosu/`, `tools/radyosu.mjs` | RadyoSU 102.4'ün anons ve program kayıtları; kayıt ekleme aracı |
 | `src/canta.js`, `src/game/bag.js` | Eşyalar, fiyatlar, etkiler; çanta ve dükkân ekranı |
 | `src/net.js`, `src/game/multi.js`, `tools/mp.mjs`, `tools/tunel.mjs`, `tools/oda.mjs` | Birlikte oyun: bağlantı, öbür oyuncular, tek odanın mantığı, odayı internete açan tünel, çok odalı sunucu |
 | `src/oyun/` | Mini oyunlar ve transkript |
 | `src/ui.js`, `src/touch.js` | Menü ve göstergeler, dokunmatik kontroller |
+| `src/isik.js` | Işık efektleri: güneş hüzmesi, lens çizgisi, gölde ve ıslak yolda yansıma. Yansıyan malzeme bunu alfa kanalıyla söyler (`raporlar/29-isik-ve-su.md`) |
 | `src/post.js`, `src/dynres.js`, `src/perf.js` | Görüntü sonrası işlemler, akıllı çözünürlük, performans testi |
 | `tools/`, `data/`, `public/` | Haritayı ve dosyaları üretenler, ham veri, oyunun yüklediği dosyalar |
 

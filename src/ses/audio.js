@@ -1,6 +1,6 @@
 // Tamamen sentezlenen ses: rüzgâr, çarpma, korna, hayvanlar; motor ve lastiğin örnekleri motor-ses.js, kısa olay sesleri sesler.js içinde
-import {U,clamp} from './core.js';
-import {AY} from './ayar.js';
+import {U,clamp} from '../core.js';
+import {AY} from '../ayar.js';
 import {ISLEM,sesOf} from './motor-ses.js';
 import {kur} from './sesler.js';
 export class Sound{
@@ -69,8 +69,6 @@ export class Sound{
     const n=2+(v*9|0),par=(a,f,q,g0,d)=>{const s=c.createBufferSource(),B=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;B.type='bandpass';B.frequency.value=f;B.Q.value=q;g.gain.setValueAtTime(g0,a);g.gain.exponentialRampToValueAtTime(.0005,a+d);s.connect(B).connect(g).connect(k);s.start(a,Math.random()*1.6);s.stop(a+d+.02)};
     for(let i=0;i<n;i++)par(t+Math.random()*.05+i*.016,500+Math.random()*1900,1.6,v*(.75-.05*i),.05+Math.random()*.05);
     if(v>.5)for(let i=0;i<14*v;i++)par(t+.07+Math.random()*.55,3600+Math.random()*4200,14,.34*v*Math.random(),.05+Math.random()*.08)}
-  /** eski çağrılar için; yeni kod cal() kullanır */
-  beep(f,d=.16){if(!this.on)return;const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.28,t);g.gain.setValueAtTime(.28,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(this.efk);o.start(t);o.stop(t+d+.02)}
 }
 
 /** 0,1 saniyelik sessiz kayıt: iPhone ancak dokunuşla çalınmış bir <audio> öğesini sonradan kendiliğinden çaldırır */

@@ -15,7 +15,7 @@
 
 ## Kod yazarken
 
-- İlk üç efekt `src/isik.js` içinde; "Hızlı"da, telefonda ve "Işık efektleri" ayarı kapalıyken hiç çalışmaz. Yansıma geçişi yalnız yol ıslakken ya da göl çizilirken çalışır.
+- İlk üç efekt `src/goruntu/isik.js` içinde; "Hızlı"da, telefonda ve "Işık efektleri" ayarı kapalıyken hiç çalışmaz. Yansıma geçişi yalnız yol ıslakken ya da göl çizilirken çalışır.
 - **Alfa kanalı:** opak malzeme ne kadar yansıttığını `gl_FragColor.a` ile söyler: 1 + yansıma (0-1) ıslak yüzey, 3 göl, 1 ve altı yansıtmaz. 0-1 arası eskisi gibi hareket bulanıklığının payıdır.
 - Göl bu yüzden artık saydam değil (eskiden %93 opaktı).
 - Dalga formülü `core.js` içindeki `DALGA`; göl malzemesi ve yansıma aynı formülü kullanır, birini değiştirince öbürü de değişir.

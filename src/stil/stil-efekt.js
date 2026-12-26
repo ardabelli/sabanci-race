@@ -1,8 +1,8 @@
 // Stil puanının görünüşü: arabanın çevresinde yere yazılan ışık halkası, ışık taneleri, yol işaretleri ve ekrandaki yazı.
 // Halkanın renkleri zincirin neyle kurulduğunu, boyu ne kadar süre kaldığını, parlaklığı çarpanı söyler.
 import * as THREE from 'three';
-import './stil.css';
-import {clamp,lerp} from './core.js';
+import '../css/stil.css';
+import {clamp,lerp} from '../core.js';
 import {TUR,KURAL} from './stil.js';
 import {BOLGE,KAMERA} from './stil-yer.js';
 const RENK=Object.values(TUR).map(t=>new THREE.Color(...t.renk)),ANAHTAR=Object.keys(TUR),KARISIM={transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor};

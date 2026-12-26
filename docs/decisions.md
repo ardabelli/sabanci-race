@@ -196,3 +196,16 @@ Görev planında yazmayan her karar buraya girer. Yeni kayıt **en alta** ekleni
 - **Karar:** El freniyle kayma başlayınca drift görevindeki kolaylık açılır. Gaz ya da direksiyon bırakılınca, ters kırınca ve araba toparlanınca kapanır. Yalnız oyuncunun arabasında çalışır, el freni kullanılmayan sürüş aynıdır.
 - **Neden:** 70 km/s'de kısa el freni 1,7 saniyede bitiyor, bir saniyelik el freni spin attırıyordu; arası yoktu.
 - **Etkisi:** `src/car/physics.js` (`driftDestek`, açı `DACI`)
+
+## 2026-12-27 · Tavla, basketbol ve gym ses listesini kullanır
+- **Kim:** Claude, onaysız
+- **Karar:** Üç oyunun bip sesleri listedeki `dogru`, `olur`, `adim`, `hata`, `gecis`, `dikkat`, `gol` ve `yedik` seslerine çevrildi. Kullanan kalmayınca `snd.beep` silindi, yeni ses eklenmedi.
+- **Neden:** Hiçbir dosya frekansla ses çalmaz (S1, #66).
+- **Etkisi:** #9, `src/audio.js`, `src/oyun/` içinde `basket`, `gym`, `tavla`
+
+## 2026-12-27 · `src/` klasörlere ayrıldı
+- **Kim:** Klasör düzenini Batu istedi; ayrımı Claude seçti, onaysız
+- **Karar:** Kökte duran dosyalar `src/ses/`, `src/goruntu/`, `src/karakter/`, `src/stil/` ve `src/css/` klasörlerine, bir kısmı da var olan `car`, `oyun` ve `world` klasörlerine taşındı. Birçok alanın kullandığı dosyalar kökte kaldı. Fizik testi `tools/test-sim.mjs`, telefon belgesi `docs/telefon.md` oldu.
+- **Karar:** Yalnız yollar değişti, kodun içi aynı. Karar defteri ve `batu-dev.md` eski yolları olduğu gibi taşır.
+- **Neden:** Kökte 50'den fazla dosya vardı, kimin hangi dosyada çalıştığı görünmüyordu. In progress'te başka iş yokken yapıldı.
+- **Etkisi:** A4 (#63), `PROJE.md` alan tablosu, `docs/gelistirme.md`

@@ -1,7 +1,7 @@
 // Serbest gezinti: ana kapı, GPS, keşif, yıkama, radyo, harita, E tuşu
 import {hasarYaz} from '../car/hasar.js';
 import {smooth} from '../core.js';
-import {STATIONS} from '../music.js';
+import {STATIONS} from '../ses/music.js';
 import {DERS,harf} from '../oyun/oyun.js';
 import {GATEP,PLACES,WASHES} from '../world/landmarks.js';
 import {cantaAc,cantali} from './bag.js';

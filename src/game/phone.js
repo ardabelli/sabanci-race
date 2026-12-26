@@ -1,10 +1,10 @@
 // Oyun içi cep telefonu. S.map=3 iken açıktır: oyuncu durur ama dünya akmaya devam eder (süreli işler, müzik).
 // Arabada (bilgisayarda) aynı uygulamalar sağ alttaki araç ekranında (#crp) açılır; S.map değişmez, sürüş sürer.
 // Yeni uygulama: UYG listesine {ad, renk, d (simge), kur(ic, tik)} ekle; tik(f) yarım saniyede bir çalışır.
-import '../cep.css';
+import '../css/cep.css';
 import {isTus} from '../ayar.js';
 import {PHONE} from '../device.js';
-import {STATIONS} from '../music.js';
+import {STATIONS} from '../ses/music.js';
 import {yazi} from '../saat.js';
 import {saat as oyunSaati} from './zaman.js';
 import {DERS,harf} from '../oyun/oyun.js';

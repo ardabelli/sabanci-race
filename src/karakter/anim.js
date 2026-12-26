@@ -1,7 +1,7 @@
 // Oyuncuların hareketleri: duruş burada, işlemcide hesaplanır; hero.js küçük bir dokuyla ekran kartına yollar.
 // NPC'ler bunu kullanmaz, onların duruşu people.js'teki shader'dadır.
 // Eksenler: x ileri, y yukarı, z sağ. Açılar radyan: omuz [ileri, yana, dirsek], gövde -x öne eğik, +y sola dönük, +z sağa yatık.
-import {A,FL} from './world/durus.js';
+import {A,FL} from '../world/durus.js';
 import {KLIP} from './mocap.js';
 export const N=48;
 const TX=0,TY=1,TZ=2,HX=3,HY=4,AL=5,AR=8,GL=11,LL=12,LR=14,RX=16,RY=17,RZ=18,GR=19,WL=20,HZ=23,WR=24,SIT=27,CR=28,PL=30,BT=31,AK=32,YN=34,PT=36,DX=37,TEL=38,IS=39,BL=40,BR=41,YT=42,XX=43;
@@ -92,6 +92,8 @@ const K={
   [A.SELFIE](X,t){X[HX]=.03;X[HY]=-.10;X[TY]=.10;v3(X,AR,1.38,.20,.22);v3(X,WR,.15,-.4,0);v3(X,AL,.75,.30,2.05);X[GL]=.022;X[IS]=3;X[HZ]=.10*sin(t*.7)},
   [A.DJ](X,t,b){const h=.5-.5*cos(b*TAU),k=ss(.5,.62,sin(b*.0982+1)),q=sin(t*2.6);X[RX]=-.03*h-.012;X[TX]=-.14+.04*h;X[HX]=-.10-.14*h;X[HY]=.16*sin(t*.7);v3(X,AL,.86+.05*q,.12,.75);v3(X,AR,mx(.86-.05*q,2.55,k),.14,mx(.75,.30+.3*h,k));for(let i=0;i<2;i++)ayak(X,i,i?-.02:.05,0,0)},
   [A.HANDS]:F.zipla,...Object.fromEntries([[A.HIPHOP,'hiphop'],[A.BOUNCE,'techno'],[A.DANCE,'house'],[A.SWAY,'rahat']].map(([a,k])=>[a,(X,t,b)=>kayit(X,k,t,b)])),[A.WAVE]:F.salla,[A.CROSS]:F.kollar,[A.GROUND]:F.otur};
+/** başka dosyalar buraya duruş ekler (oyun/spor-durus.js); SURER: hareket ederken de geçerli olanlar */
+export {K as DURUS,el,ayak,bilek,yer,v3};export const SURER=new Set(),EK={TX,TY,TZ,HX,HY,GL,GR,RX,RY,RZ,PL,YN,PT,DX,XX,AL,AR,WL,WR};
 const USTU=new Set([A.PLAY,A.SELFIE,A.WAVE,A.CROSS]); // yalnız üst bedeni kullananlar
 
 // --- uzun durunca küçük hareketler
@@ -130,13 +132,13 @@ export function oynat(p,dt,b){let S=p.S;const X=p.X??=new Float32Array(N);
   // müzik değişince vuruş sıçrar: dans yeni yerine karışarak geçer
   if(Math.abs(b-S.lb)>.4+dt*4)S.vz=(S.vz|0)+1;S.lb=b;S.vz|=0;
   // ne oynuyor
-  const h=p.hr>0?HAREKET[p.hr-1]:null,yurur=an===A.WALK||an===A.RUN||S.v>.6,oz=!h&&!yurur&&!hv?K[an]:null,tel=p.tel||an===A.PHONE;
+  const h=p.hr>0?HAREKET[p.hr-1]:null,yurur=an===A.WALK||an===A.RUN||S.v>.6,oz=!h&&(!yurur||SURER.has(an))&&!hv?K[an]:null,tel=p.tel||an===A.PHONE;
   const bos=!h&&!oz&&!hv&&!yurur&&!tel&&(an===A.IDLE||an===A.DRINK)&&!(p.f&(FL.CUP|FL.CAN|FL.SAND|FL.PIZZA|FL.SIMIT|FL.BURGER|FL.BAGP));
   if(!bos){S.bs=9+7*Math.random();S.bi=-1}else if(S.bi>=0){if(S.bt+dt>BOSS[S.bi]){S.bi=-1;S.bs=8+9*Math.random()}}else if((S.bs-=dt)<0){S.bi=Math.random()*BOS.length|0;S.bt=0}
   const elde=p.f&(FL.CUP|FL.CAN|FL.SAND|FL.PIZZA|FL.SIMIT|FL.BURGER|FL.BAGP),key=(hv?'h':h?'e'+p.hr+(p.hs||''):oz?'o'+an:'y')+(tel?'t':'')+(elde||'')+(S.bi>=0?'b'+S.bi:'')+(h&&h[3]&&!h[2]||oz?'v'+S.vz:'');
-  const yeni=key!==S.k;if(yeni){const o=S.k[0];S.T=S.ilk?0:hv?.12:o==='h'?.18:key[0]==='e'&&h[3]||o==='e'||o==='o'?.34:.26;S.k=key;S.kt=0}else S.kt+=dt;if(S.bi>=0)S.bt=S.kt;
+  const yeni=key!==S.k;if(yeni){const o=S.k[0];S.T=S.ilk?0:hv||SURER.has(an)?.12:o==='h'?.18:key[0]==='e'&&h[3]||o==='e'||o==='o'?.34:.26;S.k=key;S.kt=0}else S.kt+=dt;if(S.bi>=0)S.bt=S.kt;
   // hedef duruş
-  const H=S.H;H.fill(0);if(hv)hava(H,S);else if(h&&h[3]){dur(H,S);yap(h[1],H,S.kt,b,S)}else if(oz){dur(H,S);oz(H,S.kt,b,S)}else{yer(H,S);if(h)yap(h[1],H,S.kt,b,S);else if(S.bi>=0)BOS[S.bi](H,S.kt)}
+  const H=S.H;H.fill(0);if(hv)hava(H,S);else if(h&&h[3]){dur(H,S);yap(h[1],H,S.kt,b,S)}else if(oz){dur(H,S);oz(H,S.kt,b,S,p)}else{yer(H,S);if(h)yap(h[1],H,S.kt,b,S);else if(S.bi>=0)BOS[S.bi](H,S.kt)}
   const tam=h&&h[3]||oz&&!USTU.has(an);if(tel&&!tam)telefon(H,S);else if(elde&&!(h&&!h[3])&&!oz)ust(H,S,p);if(elde&&p.kal!==undefined)H[BT]=1-p.kal;
   // dönüşe yatma, bakış
   if(!tam){H[TZ]+=-S.yat;H[RY]+=0;const bk=p.bak,e=1-Math.exp(-dt*8),iy=bk&&!h&&!tel&&!hv&&S.isT>ISIRSN?cl(wr(bk[0]-p.a),-1.9,1.9):0,git=abs(iy)>1.85?0:cl(iy,-1.05,1.05);S.by+=(git-S.by)*e;S.bx+=((bk&&!h&&!tel&&S.isT>ISIRSN?cl(-bk[1]*.55,-.35,.35):0)-S.bx)*e;H[HY]=cl(H[HY]+S.by*.72,-1.15,1.15);H[TY]+=S.by*.20;H[HX]+=S.bx}

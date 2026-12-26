@@ -1,4 +1,4 @@
-/* stil puanı: kutu yok, yazı arabanın yanında yatık durur; renkler halkayla aynı (src/stil.js TUR) */
+/* stil puanı: kutu yok, yazı arabanın yanında yatık durur; renkler halkayla aynı (src/stil/stil.js TUR) */
 #stil{position:absolute;left:0;top:0;width:0;height:0;font-variant-numeric:tabular-nums;pointer-events:none;will-change:transform}
 #stil .go2{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;transform:skewX(-9deg) translateX(14px);transform-origin:100% 100%;opacity:0;transition:opacity .16s,transform .22s cubic-bezier(.2,1.3,.4,1);white-space:nowrap}#stil.on .go2{opacity:1;transform:skewX(-9deg)}
 #stil .ca{display:block;font:800 54px/.86 var(--f);letter-spacing:-.02em;transition:color .25s;text-shadow:0 2px 14px rgba(0,0,0,.55)}#stil .ca.kt{animation:stKat .42s cubic-bezier(.2,1.5,.4,1)}@keyframes stKat{0%{transform:scale(1)}35%{transform:scale(1.42) translateX(6px)}100%{transform:scale(1)}}

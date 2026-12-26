@@ -1,5 +1,5 @@
 // Birlikte oynayanların sohbeti. Enter ile ekranda yazılır, telefondaki Sohbet uygulaması aynı listeyi gösterir. Kayıt tutulmaz
-import '../sohbet.css';
+import '../css/sohbet.css';
 import {kod} from '../ayar.js';
 import {PHONE} from '../device.js';
 import {lock,unlock} from './onfoot.js';

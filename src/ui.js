@@ -1,6 +1,6 @@
 // Menü, gösterge paneli ve sonuç ekranı
 import {SPECS} from './car/physics.js';
-import {icon,blip} from './nav.js';import {PARTS} from './tune.js';import {legend,short} from './keys.js';
+import {icon,blip} from './nav.js';import {PARTS} from './car/tune.js';import {legend,short} from './keys.js';
 import {tusYaz} from './ayar.js';import {UZAK} from './net.js';import {yazi} from './saat.js';import {PHONE,IOS,APP,say} from './device.js';import {ico,canFull,isFull,full} from './touch.js';
 import {DOGMA,dogma} from './dogma.js';
 export const fmt=t=>t==null?'--:--.--':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;

@@ -121,7 +121,7 @@ export function canvasTex(w,h,draw,{srgb=true,rep=false,aniso=8,px}={}){if(PHONE
   const t=new THREE.CanvasTexture(c);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=aniso;
   if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
 }
-/** Telefon: tuval ancak ekranda ilk göründüğünde, küçültülmüş ölçüde çizilir; ekran kartına gidince bellekten silinir. src/lite.js uzakta kalanları boşaltır. */
+/** Telefon: tuval ancak ekranda ilk göründüğünde, küçültülmüş ölçüde çizilir; ekran kartına gidince bellekten silinir. src/goruntu/lite.js uzakta kalanları boşaltır. */
 export const LAZY=new Set(),LAZY_PX=230000;
 function lazyTex(w,h,draw,{srgb,rep,px=LAZY_PX}){const k=Math.min(1,Math.sqrt(px/(w*h))),W=Math.max(8,Math.round(w*k)),H=Math.max(8,Math.round(h*k)),t=new THREE.Texture();let c=null;
   const paint=()=>{if(c)return c;c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.scale(W/w,H/h);(t.userData.paint||draw)(g,w,h);return c};

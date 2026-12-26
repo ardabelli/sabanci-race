@@ -3,7 +3,7 @@ import {hasarKur,hasarTop} from '../car/hasar.js';
 import {buildCar} from '../car/model.js';
 import {SPECS} from '../car/physics.js';
 import {say} from '../device.js';
-import {spec,none,encode} from '../tune.js';
+import {spec,none,encode} from '../car/tune.js';
 import {BAY} from '../world/garage.js';
 import {sync,tuneOf} from './cars.js';
 import {w,ski,S,foot,post,snd,ui,scene,QUAL,opt,skids,store,net,camD} from './state.js';

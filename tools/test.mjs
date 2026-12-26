@@ -1,16 +1,17 @@
 // Tek komutla bütün görüntüsüz testler: npm test
 // Fizik, 6 rotada yapay zekâ yarışı ve depodaki sıkıştırılmış haritaların güncelliği. Sınır aşılırsa 1 ile çıkar.
+import {tavlaTest} from './test-tavla.mjs';
 import {execFile} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {promisify} from 'node:util';
-import {STEPS,karar} from '../src/dynres.js';
+import {STEPS,karar} from '../src/goruntu/dynres.js';
 import {AY,kod,tusVer,tusSifirla,tusYaz} from '../src/ayar.js';
 import {ac,kisa,sikistir} from '../src/skor.js';
 import {GUN,ILK,agir,gok,nadir,ortak,sirada,yazi} from '../src/saat.js';
-import {DERECE,KURAL,Stil,TUR} from '../src/stil.js';
-import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil-yer.js';
-import {LISTE} from '../src/sesler.js';
+import {DERECE,KURAL,Stil,TUR} from '../src/stil/stil.js';
+import {BOLGE,KAMERA,Yerler,yerel} from '../src/stil/stil-yer.js';
+import {LISTE} from '../src/ses/sesler.js';
 import {ADIM,IPUCU,Rehber} from '../src/rehber.js';
 import {adresBul} from './tunel.mjs';
 import {createServer} from 'node:http';
@@ -19,7 +20,7 @@ import {odaSunucu} from './oda.mjs';
 import {ROTA,ekle,kisa as kisaS,temiz} from './skor.mjs';
 const run=promisify(execFile),root=new URL('..',import.meta.url),bad=[];
 const ok=(c,ad,ne)=>{console.log((c?'  tamam  ':'  HATA   ')+ad+': '+ne);if(!c)bad.push(ad)};
-const sim=async(a,h='')=>(await run(process.execPath,['src/car/test-sim.mjs',String(a),h],{cwd:root,timeout:300000})).stdout;
+const sim=async(a,h='')=>(await run(process.execPath,['tools/test-sim.mjs',String(a),h],{cwd:root,timeout:300000})).stdout;
 const num=(s,re)=>{const m=s.match(re);return m?+m[1]:NaN};
 
 console.log('Haritalar');
@@ -32,6 +33,9 @@ for(const n of['map','guney']){const z=readFileSync(new URL(`public/m/${n}.z`,ro
 const bas=f=>{const b=gunzipSync(readFileSync(new URL('public/m/'+f,root)));return JSON.parse(b.subarray(4,4+b.readUInt32LE(0)))};
 {const L=bas('bina.z').b.filter(q=>q.b>=0),kayik=L.filter(q=>{const o=camp.buildings[q.b]?.o;return!o||!q.P.every(p=>o.some((r,i)=>{const e=o[(i+1)%o.length],u=e[0]-r[0],v=e[1]-r[1],t=Math.max(0,Math.min(1,((p[0]-r[0])*u+(p[1]-r[1])*v)/(u*u+v*v||1)));return Math.hypot(r[0]+u*t-p[0],r[1]+v*t-p[1])<.2}))});ok(L.length>0&&!kayik.length,'bina.z',kayik.length?`${kayik.length} bina yerinde değil: ${kayik.map(q=>q.b)}`:L.length+' bina yerinde')}
 {const p=bas('parca.z').p,eksik=p.filter(q=>q.k===0&&!p.some(r=>r.ad===q.ad&&r.k===1)),agir=p.filter(q=>q.i[1]/3>1500);ok(!eksik.length&&!agir.length,'parca.z',p.length/2+' parça, uzak hâlleri var, hepsi 1500 üçgenin altında')}
+
+console.log('Tavla');
+{const t=tavlaTest();ok(!t.bad.length,'kurallar',t.bad.length?t.bad.join('; '):t.ne)}
 
 console.log('Fizik');
 {const[s,i]=await Promise.all([sim('fizik'),sim('fizik','islak')]),a=num(s,/0-100: ([\d.]+)/),f=num(s,/fren: ([\d.]+)/),y=num(s,/ivme: ([\d.]+)/);
@@ -84,7 +88,7 @@ console.log('Stil puanı, sesler ve rehber');
 // aşağıdaki dosyalar three.js'i de çağırır: tarayıcı olmadığı için boş bir tuval verilir
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};
 const {Car,Colliders,SPECS,carVsCar}=await import('../src/car/physics.js'),{Park}=await import('../src/car/park.js'),{darbe,hasarKur,hasarOku,hasarSoguma,hasarTop,hasarYaz}=await import('../src/car/hasar.js');
-const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/music.js');
+const {ODUL,hafta,isle,kalan:kalanH,secim,tarih}=await import('../src/hafta.js'),{konusmalar,serpistir}=await import('../src/ses/music.js');
 const DUZ={surface:(x,z,h,o)=>{o.y=0;o.m=0;return o}},H=1/240,arac=(k,x,z=0,psi=0)=>{const c=new Car(SPECS[k],DUZ);c.place(x,z,psi);return c};
 
 console.log('İtme ve hasar');

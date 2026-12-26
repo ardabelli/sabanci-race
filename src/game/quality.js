@@ -1,8 +1,8 @@
 // Kalite, çözünürlük, gölgelendirici derleme ve kareyi çizme
 import {swapTextures} from '../core.js';
 import {PHONE,FILES} from '../device.js';
-import {DynRes} from '../dynres.js';
-import {ISIK} from '../isik.js';
+import {DynRes} from '../goruntu/dynres.js';
+import {ISIK} from '../goruntu/isik.js';
 import {ren,QUAL,opt,D,post,cam,w,scene,lamp,smoke,S,foot,cube,skids} from './state.js';
 import * as THREE from 'three';
 

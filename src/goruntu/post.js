@@ -1,7 +1,7 @@
 // Görüntü sonrası işlemler: hareket bulanıklığı, parlama, ton eşleme
 import * as THREE from 'three';
-import {PHONE} from './device.js';
-import {SUDA} from './core.js';
+import {PHONE} from '../device.js';
+import {SUDA} from '../core.js';
 import {Isik} from './isik.js';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';

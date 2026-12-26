@@ -1,19 +1,19 @@
 // Paylaşılan her şey: ayarlar, sahne, yüklenen dünya, oyun durumu (S, D). Diğer dosyalardan hiçbirini almaz
-import {Sound} from '../audio.js';
+import {Sound} from '../ses/audio.js';
 import {Colliders,SPECS} from '../car/physics.js';
 import {clamp} from '../core.js';
 import {PHONE} from '../device.js';
-import {Skids,Smoke,LiveCube} from '../fx.js';
-import {Lecture} from '../lecture.js';
-import {STATIONS} from '../music.js';
+import {Skids,Smoke,LiveCube} from '../goruntu/fx.js';
+import {Lecture} from '../oyun/lecture.js';
+import {STATIONS} from '../ses/music.js';
 import {Nav} from '../nav.js';
 import {Net} from '../net.js';
-import {Planes} from '../plane.js';
-import {Post} from '../post.js';
-import {Raid} from '../raid.js';
-import {Ski} from '../ski.js';
+import {Planes} from '../world/plane.js';
+import {Post} from '../goruntu/post.js';
+import {Raid} from '../world/raid.js';
+import {Ski} from '../world/ski.js';
 import {UI} from '../ui.js';
-import {Walker} from '../walk.js';
+import {Walker} from '../karakter/walk.js';
 import {ayarYukle} from '../ayar.js';
 import {Skor} from '../skor.js';
 import {Hava} from '../world/hava.js';
@@ -37,7 +37,7 @@ export const canvas=document.getElementById('c'),ui=new UI(opt,store);
 export const ren=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;ren.info.autoReset=false;ren.setPixelRatio(1);
 export const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.14,9000),post=new Post(ren);scene.add(cam);
 
-/** yükleme çubuğu; aşama süreleri performans testi için işaretlenir (src/perf.js) */
+/** yükleme çubuğu; aşama süreleri performans testi için işaretlenir (src/goruntu/perf.js) */
 export const loading=(a,b)=>{performance.mark('acilis:'+b);window.HATA?.ilerledi();ui.load(a,b)};
 export const w=await loadWorld(ren,scene,opt.sky,loading),G=w.ground,M=w.map,col=w.col;
 loading(.85,'Işık hesaplanıyor');await new Promise(r=>setTimeout(r));

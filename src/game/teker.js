@@ -1,6 +1,6 @@
 // Hareket tekerleği: G basılıyken açılır, bırakınca seçilen hareket oynar. Dokunmatikte düğmeye basıp kaydırılır ya da dokunulur.
-import '../teker.css';
-import {HAREKET} from '../anim.js';
+import '../css/teker.css';
+import {HAREKET} from '../karakter/anim.js';
 import {PHONE} from '../device.js';
 import {kolBul} from './kol.js';
 import {S,D,foot,ski,snd} from './state.js';

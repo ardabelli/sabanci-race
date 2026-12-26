@@ -1,6 +1,6 @@
 // Oyun akışı: açılış ve ana döngü. Parçalar src/game/ altında
-import './telefon.css';import './oyun/oyun.css';import './karakter.css';
-import {pick,frameTime,weak,card} from './advice.js';
+import './css/telefon.css';import './oyun/oyun.css';import './css/karakter.css';
+import {pick,frameTime,weak,card} from './goruntu/advice.js';
 import {SPECS} from './car/physics.js';
 import {U,clamp,VIEW} from './core.js';
 import {PHONE} from './device.js';
@@ -29,8 +29,8 @@ import {world,step,effects} from './game/sim.js';
 import {trafikKur} from './game/trafik.js';
 import {zamanAdim,zamanSifirla} from './game/zaman.js';
 import {D,lec,S,park,opt,foot,ui,snd,ski,smoke,planes,cam,w,net,G,scene,QUAL,lamp,raid,who,DEV,Q,PL,store,M,saveOpt,post,loading,ren} from './game/state.js';
-import {BPM,STATIONS} from './music.js';
-import {spec} from './tune.js';
+import {BPM,STATIONS} from './ses/music.js';
+import {spec} from './car/tune.js';
 import {BAY} from './world/garage.js';
 
 function frame(now){

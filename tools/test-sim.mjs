@@ -1,7 +1,7 @@
-// Fizik ve yapay zekâ için görüntüsüz test: node src/car/test-sim.mjs [rota no | fizik | drift] [islak]
+// Fizik ve yapay zekâ için görüntüsüz test: node tools/test-sim.mjs [rota no | fizik | drift] [islak]
 import fs from 'fs';
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true})})};
-const {Track}=await import('../world/track.js'),{Ground}=await import('../world/ground.js'),{Car,SPECS,HAVA,carVsCar}=await import('./physics.js'),{racingLine,Driver,HUY}=await import('./ai.js');
+const {Track}=await import('../src/world/track.js'),{Ground}=await import('../src/world/ground.js'),{Car,SPECS,HAVA,carVsCar}=await import('../src/car/physics.js'),{racingLine,Driver,HUY}=await import('../src/car/ai.js');
 const m=JSON.parse(fs.readFileSync('public/campus.json')),b=fs.readFileSync('public/map.bin'),G=new Ground(m,b.buffer.slice(b.byteOffset,b.byteOffset+b.length),null),arg=process.argv[2]??'fizik';
 if(process.argv[3]==='islak')HAVA.mu=.8; // hava.js TUTUS
 // el freniyle drift: 70 km/s, düz asfalt. y: [direksiyon, gaz, el freni]; açı derece

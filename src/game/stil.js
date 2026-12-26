@@ -1,8 +1,8 @@
 // Stil puanını oyuna bağlar: hangi durumda işler, çevredeki araçlar, ses, titreşim, kayıt (store 'stil') ve yol işaretleri
 import {PHONE} from '../device.js';
-import {Stil} from '../stil.js';
-import {StilEfekt} from '../stil-efekt.js';
-import {BOLGE,KAMERA,Yerler,okSay} from '../stil-yer.js';
+import {Stil} from '../stil/stil.js';
+import {StilEfekt} from '../stil/stil-efekt.js';
+import {BOLGE,KAMERA,Yerler,okSay} from '../stil/stil-yer.js';
 import {titre} from './kol.js';
 import {gorev} from './minigames.js';
 import {D,G,S,cam,foot,opt,park,scene,ski,snd,store,ui,w,wOut} from './state.js';

@@ -6,7 +6,7 @@ Drift, kıl payı geçiş, yüksek hız ve uçuş tek zincirde toplanır. Farkl�
 
 - **Halka:** arabanın çevresinde yere çizilir. Renkleri zincirin neyle kurulduğunu, boyu kalan süreyi, parlaklığı çarpanı gösterir. Zincir hesaba geçince açılıp taneler saçar, çarpınca kırılır.
 - **Yazı** arabanın solunda durur ve onunla gezer. Kokpit ve kaput kamerasında yeri sabittir.
-- **Drift bölgeleri (5) ve hız kameraları (4):** yerleri `src/stil-yer.js` içinde. Toprak yolda drift puanı yüzde 30 düşük.
+- **Drift bölgeleri (5) ve hız kameraları (4):** yerleri `src/stil/stil-yer.js` içinde. Toprak yolda drift puanı yüzde 30 düşük.
 - Ayarlar > Dünya > "Stil puanı" ile kapanır. İşletim sisteminde "hareketi azalt" açıksa taneler ve sallantı yoktur.
 
 ## Sesler

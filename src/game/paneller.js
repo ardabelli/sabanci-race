@@ -1,5 +1,5 @@
 // Ayarlar ve sıralama ekranları: ana menüden de duraklatma ekranından da açılır
-import '../ayar.css';
+import '../css/ayar.css';
 import {AY,SESLER,TUSLAR,ayarSakla,isTus,tusVer,tusSifirla} from '../ayar.js';
 import {SPECS} from '../car/physics.js';
 import {PHONE} from '../device.js';

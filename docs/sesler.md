@@ -1,6 +1,6 @@
 # Sesler
 
-Oyundaki kısa seslerin tek listesi. Kod sesi adıyla ister: `snd.cal('para')`. Notaları `src/sesler.js` içindedir, hiçbir dosya frekansla ses çalmaz.
+Oyundaki kısa seslerin tek listesi. Kod sesi adıyla ister: `snd.cal('para')`. Notaları `src/ses/sesler.js` içindedir, hiçbir dosya frekansla ses çalmaz.
 
 **Yeni ses:** `LISTE`'ye bir satır, buraya bir satır ekle. `npm test` kodda geçen her adın listede ve bu belgede olduğuna bakar. Seçenekler: `perde` (frekans katı), `siddet` (düzey katı).
 
@@ -80,9 +80,9 @@ Her ses ailesinin bir çalgısı var: arayüz tahta çubuk, para metal, haber zi
 
 | Ses | Yer | Neye bağlı |
 |---|---|---|
-| Motor | `src/motor-ses.js`, işlemci `eng` | Devir, gaz, silindir sayısı ve aracın karakteri (`SES`) |
-| Lastik | `src/motor-ses.js`, işlemci `las` | Kayma, hız, yolun ıslaklığı |
-| Vites, çarpma, ağaç, korna, rüzgâr | `src/audio.js` | Olayın şiddeti |
+| Motor | `src/ses/motor-ses.js`, işlemci `eng` | Devir, gaz, silindir sayısı ve aracın karakteri (`SES`) |
+| Lastik | `src/ses/motor-ses.js`, işlemci `las` | Kayma, hız, yolun ıslaklığı |
+| Vites, çarpma, ağaç, korna, rüzgâr | `src/ses/audio.js` | Olayın şiddeti |
 
 Motor ve lastik AudioWorklet ile çalışır. Şifresiz adreste (Wi‑Fi odası, `http://192.168...`) tarayıcı buna izin vermez; orada eski, daha sade motor sesi çalar.
 

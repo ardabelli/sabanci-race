@@ -1,7 +1,7 @@
 // Işık efektleri (masaüstü): güneş hüzmeleri, anamorfik lens çizgisi ve ekran uzayı yansıma. post.js sahneyi çizdikten sonra çağırır.
 // Yansıyan yüzey kendini alfa kanalında söyler: 1 + yansıma (0-1) ıslak yol, 3 göl (ground.js). 1 ve altı yansıtmaz.
 import * as THREE from 'three';
-import {U,DALGA,SUDA} from './core.js';
+import {U,DALGA,SUDA} from '../core.js';
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const IGN='float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}';
 /** kaliteye göre: h hüzme, l lens, y yansıma adımı (0 kapalı). "Hızlı"da ve telefonda hepsi kapalı */

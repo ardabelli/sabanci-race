@@ -1,8 +1,8 @@
 // Sırt çantası ve dükkân ekranı. Harita gibi açılır: S.map=2 iken oyun girdileri kapalıdır.
-import '../canta.css';
+import '../css/canta.css';
 import {PHONE} from '../device.js';
 import {FL} from '../world/people.js';
-import {OPT,oku,ilk,yaz,giydir} from '../karakter.js';
+import {OPT,oku,ilk,yaz,giydir} from '../karakter/karakter.js';
 import {GOZ,HATIRA,SIMGE,bilgi,cantaOku,etkiYazi} from '../canta.js';
 import {bakiye,islem,tl} from '../para.js';
 import {unlock,lock} from './onfoot.js';

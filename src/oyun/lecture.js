@@ -1,5 +1,5 @@
 // Dinlenen anlatımlar: FENS'teki kuantum dersi (MIT OpenCourseWare ses kaydı) ve FMAN 1099 paneli (cihazın Türkçe sesiyle okunur)
-import {silent} from './audio.js';
+import {silent} from '../ses/audio.js';
 const PITCH={'Moderatör':1.02,'Stüdyo kurucusu':.78,'Oyun tasarımcısı':1.22,'Sanat yönetmeni':.92,'Öğrenci':1.32};
 export class Lecture{
   constructor(w,ui,snd){Object.assign(this,{w,ui,snd,on:null,held:false})}

@@ -1,5 +1,5 @@
 // Haftanın yarışı: menüdeki kart, yarışı kurma, sonuç ve ödül. Seçimin kendisi src/hafta.js içinde
-import '../hafta.css';
+import '../css/hafta.css';
 import {SPECS} from '../car/physics.js';
 import {GOK,ODUL,ZOR,hafta,isle,kalan,secim,tarih} from '../hafta.js';
 import {islem,tl} from '../para.js';

@@ -1,6 +1,6 @@
 // Başlat, menüye dön
 import {PHONE,APP,say} from '../device.js';
-import {Music} from '../music.js';
+import {Music} from '../ses/music.js';
 import {full} from '../touch.js';
 import {kapat} from './bag.js';
 import {haftaKapat,haftaKart} from './hafta.js';

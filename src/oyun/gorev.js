@@ -1,5 +1,5 @@
 // Haritada süreyle yapılan işler: derse yetişme, kuryelik ve drift. Oyuncu serbestçe yürür, sürer.
-import {el,mix,pick} from './oyun.js';import {say} from '../device.js';import {islem} from '../para.js';import {kayma} from '../kayma.js';
+import {el,mix,pick} from './oyun.js';import {say} from '../device.js';import {islem} from '../para.js';import {kayma} from '../stil/kayma.js';
 const DERS=[['fens','PHYS 113','FENS'],['fman','ACC 201','FMAN'],['ic','Grup çalışması','Bilgi Merkezi'],['sgm','Oryantasyon semineri','Gösteri Merkezi'],['sport','Spor dersi','Spor Merkezi'],['dine','Kulüp toplantısı','Yemekhane']];
 const PAKET=[['Türk kahvesi','Köpüğü inmesin.'],['Tost','Kaşarı bol olsun demişti.'],['Sütlaç','Sallama, dağılır.'],['Limonata','Nane koymayı unutmadılar.'],['Dört çay','Biri şekersiz, hangisi belli değil.'],['Islak kek','Çatal da istedi.'],['Ayran ve gözleme','Kampüsün en ciddi siparişi.']];
 const VARIS=['Öğrenci Birliği','Bilgi Merkezi','FENS','FMAN','Spor Merkezi','Göl','Halı saha','Kule','SUNUM','Medline','Hangar','SUCool','Göbek','Çeşmeli meydan','FASS'];

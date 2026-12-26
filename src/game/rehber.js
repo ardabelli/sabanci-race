@@ -1,11 +1,11 @@
 // İlk iki dakikanın ekranı: hangi tuşun basılacağını çizer, yapılanı ölçer, sonra bir kez çıkan ipuçlarını gösterir. Kayıt: store 'rehber'
-import '../rehber.css';
+import '../css/rehber.css';
 import {isTus,tusYaz} from '../ayar.js';
 import {U} from '../core.js';
 import {PHONE} from '../device.js';
-import {kayma} from '../kayma.js';
+import {kayma} from '../stil/kayma.js';
 import {Rehber} from '../rehber.js';
-import {BOLGE} from '../stil-yer.js';
+import {BOLGE} from '../stil/stil-yer.js';
 import {gorev,oyun} from './minigames.js';
 import {gpsTo} from './roam.js';
 import {stil,yerler} from './stil.js';
